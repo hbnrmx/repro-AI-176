@@ -20,11 +20,8 @@ module.exports = async (env, options) => {
     entry: {
       polyfill: ["core-js/stable", "regenerator-runtime/runtime"],
       react: ["react", "react-dom"],
-      taskpane: {
-        import: ["./src/taskpane/index.tsx", "./src/taskpane/taskpane.html"],
-        dependOn: "react",
-      },
       commands: "./src/commands/commands.ts",
+      dialog: "./src/dialog/dialog.tsx",
     },
     output: {
       clean: true,
@@ -62,9 +59,8 @@ module.exports = async (env, options) => {
     },
     plugins: [
       new HtmlWebpackPlugin({
-        filename: "taskpane.html",
-        template: "./src/taskpane/taskpane.html",
-        chunks: ["polyfill", "taskpane", "react"],
+        filename: "dialog.html",
+        template: "./src/dialog/dialog.html",
       }),
       new CopyWebpackPlugin({
         patterns: [
